@@ -22,7 +22,7 @@ public class RecursiveMatrixDemo : MonoBehaviour
             var child = transform.GetChild(i);
             var previousChild = transform.GetChild(i - 1);
             // Apply the offset to the previous child to get the current child's matrix
-            var currentMatrix = offsetMatrix * previousChild.localToWorldMatrix;
+            var currentMatrix = previousChild.localToWorldMatrix * offsetMatrix;
             child.position = currentMatrix.GetPosition();
             child.rotation = currentMatrix.rotation;
             child.localScale = currentMatrix.lossyScale;
